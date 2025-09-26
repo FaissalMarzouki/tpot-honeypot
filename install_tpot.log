@@ -1,0 +1,110 @@
+2025-07-15 13:40:55,697 p=137438 u=cloudserver n=ansible | PLAY [T-Pot - Bootstrapping Python] **********************************************************
+2025-07-15 13:40:55,713 p=137438 u=cloudserver n=ansible | TASK [Get distribution name (All)] ***********************************************************
+2025-07-15 13:40:55,738 p=137438 u=cloudserver n=ansible | changed: [127.0.0.1]
+2025-07-15 13:40:55,739 p=137438 u=cloudserver n=ansible | TASK [Check if python3 is installed (All)] ***************************************************
+2025-07-15 13:40:55,759 p=137438 u=cloudserver n=ansible | changed: [127.0.0.1]
+2025-07-15 13:40:55,761 p=137438 u=cloudserver n=ansible | TASK [Add python package (Debian, Raspbian, Ubuntu)] *****************************************
+2025-07-15 13:40:55,823 p=137438 u=cloudserver n=ansible | skipping: [127.0.0.1]
+2025-07-15 13:40:55,827 p=137438 u=cloudserver n=ansible | PLAY [T-Pot - Abort if run as tpot, root or on unsupported distribution] *********************
+2025-07-15 13:40:55,833 p=137438 u=cloudserver n=ansible | TASK [Gathering Facts] ***********************************************************************
+2025-07-15 13:40:56,955 p=137438 u=cloudserver n=ansible | ok: [127.0.0.1]
+2025-07-15 13:40:56,965 p=137438 u=cloudserver n=ansible | TASK [Check if running as root (All)] ********************************************************
+2025-07-15 13:40:56,978 p=137438 u=cloudserver n=ansible | ok: [127.0.0.1] => {
+    "changed": false,
+    "msg": "Running as user: cloudserver."
+}
+2025-07-15 13:40:56,982 p=137438 u=cloudserver n=ansible | TASK [Check if running as tpot (All)] ********************************************************
+2025-07-15 13:40:56,992 p=137438 u=cloudserver n=ansible | ok: [127.0.0.1] => {
+    "changed": false,
+    "msg": "Running as user: cloudserver."
+}
+2025-07-15 13:40:56,996 p=137438 u=cloudserver n=ansible | TASK [Check if supported distribution (All)] *************************************************
+2025-07-15 13:40:57,007 p=137438 u=cloudserver n=ansible | ok: [127.0.0.1] => {
+    "changed": false,
+    "msg": "T-Pot will now install on Ubuntu."
+}
+2025-07-15 13:40:57,021 p=137438 u=cloudserver n=ansible | PLAY [T-Pot - Install recommended, remove conflicting packages] ******************************
+2025-07-15 13:40:57,026 p=137438 u=cloudserver n=ansible | TASK [Gathering Facts] ***********************************************************************
+2025-07-15 13:40:57,795 p=137438 u=cloudserver n=ansible | ok: [127.0.0.1]
+2025-07-15 13:40:57,809 p=137438 u=cloudserver n=ansible | TASK [Syncing clocks (All)] ******************************************************************
+2025-07-15 13:40:58,081 p=137438 u=cloudserver n=ansible | fatal: [127.0.0.1]: FAILED! => {"changed": true, "cmd": "hwclock --hctosys", "delta": "0:00:00.002781", "end": "2025-07-15 13:40:58.059439", "msg": "non-zero return code", "rc": 127, "start": "2025-07-15 13:40:58.056658", "stderr": "/bin/sh: 1: hwclock: not found", "stderr_lines": ["/bin/sh: 1: hwclock: not found"], "stdout": "", "stdout_lines": []}
+2025-07-15 13:40:58,082 p=137438 u=cloudserver n=ansible | ...ignoring
+2025-07-15 13:40:58,087 p=137438 u=cloudserver n=ansible | TASK [Install recommended packages (Debian, Raspbian, Ubuntu)] *******************************
+2025-07-15 13:40:59,764 p=137438 u=cloudserver n=ansible | ok: [127.0.0.1]
+2025-07-15 13:40:59,778 p=137438 u=cloudserver n=ansible | PLAY [T-Pot - Prepare for and install Docker Engine] *****************************************
+2025-07-15 13:40:59,782 p=137438 u=cloudserver n=ansible | TASK [Gathering Facts] ***********************************************************************
+2025-07-15 13:41:00,532 p=137438 u=cloudserver n=ansible | ok: [127.0.0.1]
+2025-07-15 13:41:00,541 p=137438 u=cloudserver n=ansible | TASK [Remove distribution based Docker packages and podman-docker (AlmaLinux, Debian, Fedora, Raspbian, Rocky, Ubuntu)] ***
+2025-07-15 13:41:01,826 p=137438 u=cloudserver n=ansible | ok: [127.0.0.1]
+2025-07-15 13:41:01,830 p=137438 u=cloudserver n=ansible | TASK [Add folder for Docker Engine GPG key (Debian, Raspbian, Ubuntu)] ***********************
+2025-07-15 13:41:02,108 p=137438 u=cloudserver n=ansible | ok: [127.0.0.1]
+2025-07-15 13:41:02,113 p=137438 u=cloudserver n=ansible | TASK [Download Docker Engine GPG key (Debian, Raspbian, Ubuntu)] *****************************
+2025-07-15 13:41:02,520 p=137438 u=cloudserver n=ansible | ok: [127.0.0.1]
+2025-07-15 13:41:02,525 p=137438 u=cloudserver n=ansible | TASK [Decrypt Docker Engine GPG key (Debian, Raspbian, Ubuntu)] ******************************
+2025-07-15 13:41:02,703 p=137438 u=cloudserver n=ansible | ok: [127.0.0.1]
+2025-07-15 13:41:02,708 p=137438 u=cloudserver n=ansible | TASK [Add Docker Engine repository (Debian, Raspbian, Ubuntu)] *******************************
+2025-07-15 13:41:03,121 p=137438 u=cloudserver n=ansible | ok: [127.0.0.1]
+2025-07-15 13:41:03,137 p=137438 u=cloudserver n=ansible | PLAY [T-Pot - Install Docker Engine] *********************************************************
+2025-07-15 13:41:03,141 p=137438 u=cloudserver n=ansible | TASK [Gathering Facts] ***********************************************************************
+2025-07-15 13:41:03,887 p=137438 u=cloudserver n=ansible | ok: [127.0.0.1]
+2025-07-15 13:41:03,896 p=137438 u=cloudserver n=ansible | TASK [Install Docker Engine packages (AlmaLinux, Debian, Fedora, Raspbian, Rocky, Ubuntu)] ***
+2025-07-15 13:41:05,406 p=137438 u=cloudserver n=ansible | ok: [127.0.0.1]
+2025-07-15 13:41:05,415 p=137438 u=cloudserver n=ansible | TASK [Stop Docker (All)] *********************************************************************
+2025-07-15 13:41:06,778 p=137438 u=cloudserver n=ansible | changed: [127.0.0.1]
+2025-07-15 13:41:06,793 p=137438 u=cloudserver n=ansible | PLAY [T-Pot - Adjust configs, add users and groups, etc.] ************************************
+2025-07-15 13:41:06,798 p=137438 u=cloudserver n=ansible | TASK [Gathering Facts] ***********************************************************************
+2025-07-15 13:41:07,566 p=137438 u=cloudserver n=ansible | ok: [127.0.0.1]
+2025-07-15 13:41:07,575 p=137438 u=cloudserver n=ansible | TASK [Create T-Pot group (All)] **************************************************************
+2025-07-15 13:41:07,841 p=137438 u=cloudserver n=ansible | ok: [127.0.0.1]
+2025-07-15 13:41:07,846 p=137438 u=cloudserver n=ansible | TASK [Create T-Pot user (All)] ***************************************************************
+2025-07-15 13:41:08,232 p=137438 u=cloudserver n=ansible | ok: [127.0.0.1]
+2025-07-15 13:41:08,237 p=137438 u=cloudserver n=ansible | TASK [Ensure vm.max_map_count is set (All)] **************************************************
+2025-07-15 13:41:08,500 p=137438 u=cloudserver n=ansible | ok: [127.0.0.1]
+2025-07-15 13:41:08,505 p=137438 u=cloudserver n=ansible | TASK [Disable ssh.socket unit (Ubuntu)] ******************************************************
+2025-07-15 13:41:08,841 p=137438 u=cloudserver n=ansible | ok: [127.0.0.1]
+2025-07-15 13:41:08,846 p=137438 u=cloudserver n=ansible | TASK [Remove ssh.socket.conf file (Ubuntu)] **************************************************
+2025-07-15 13:41:09,027 p=137438 u=cloudserver n=ansible | ok: [127.0.0.1]
+2025-07-15 13:41:09,032 p=137438 u=cloudserver n=ansible | TASK [Comment out Port(s) in sshd_config, can cause port conflicts on deploy (AlmaLinux, Debian, Fedora, openSUSE Tumbleweed, Raspbian, Rocky, Ubuntu)] ***
+2025-07-15 13:41:09,293 p=137438 u=cloudserver n=ansible | ok: [127.0.0.1]
+2025-07-15 13:41:09,301 p=137438 u=cloudserver n=ansible | TASK [Change SSH Port to 64295 (AlmaLinux, Debian, Fedora, Raspbian, Rocky, Ubuntu)] *********
+2025-07-15 13:41:09,504 p=137438 u=cloudserver n=ansible | ok: [127.0.0.1]
+2025-07-15 13:41:09,510 p=137438 u=cloudserver n=ansible | TASK [Stop Resolved (Fedora, Ubuntu)] ********************************************************
+2025-07-15 13:41:09,836 p=137438 u=cloudserver n=ansible | changed: [127.0.0.1]
+2025-07-15 13:41:09,841 p=137438 u=cloudserver n=ansible | TASK [Modify DNSStubListener in resolved.conf (Fedora, Ubuntu)] ******************************
+2025-07-15 13:41:10,012 p=137438 u=cloudserver n=ansible | ok: [127.0.0.1]
+2025-07-15 13:41:10,026 p=137438 u=cloudserver n=ansible | PLAY [T-Pot - Restart services] **************************************************************
+2025-07-15 13:41:10,030 p=137438 u=cloudserver n=ansible | TASK [Gathering Facts] ***********************************************************************
+2025-07-15 13:41:10,772 p=137438 u=cloudserver n=ansible | ok: [127.0.0.1]
+2025-07-15 13:41:10,782 p=137438 u=cloudserver n=ansible | TASK [Start Resolved (Fedora, Ubuntu)] *******************************************************
+2025-07-15 13:41:11,173 p=137438 u=cloudserver n=ansible | changed: [127.0.0.1]
+2025-07-15 13:41:11,178 p=137438 u=cloudserver n=ansible | TASK [Enable Docker Engine upon boot (All)] **************************************************
+2025-07-15 13:41:14,883 p=137438 u=cloudserver n=ansible | changed: [127.0.0.1]
+2025-07-15 13:41:14,887 p=137438 u=cloudserver n=ansible | TASK [Restart SSH (All)] *********************************************************************
+2025-07-15 13:41:15,251 p=137438 u=cloudserver n=ansible | changed: [127.0.0.1]
+2025-07-15 13:41:15,265 p=137438 u=cloudserver n=ansible | PLAY [T-Pot - Adjust group users, bashrc, clone / update T-Pot repository] *******************
+2025-07-15 13:41:15,269 p=137438 u=cloudserver n=ansible | TASK [Gathering Facts] ***********************************************************************
+2025-07-15 13:41:15,935 p=137438 u=cloudserver n=ansible | ok: [127.0.0.1]
+2025-07-15 13:41:15,945 p=137438 u=cloudserver n=ansible | TASK [Check for non-root user id (All)] ******************************************************
+2025-07-15 13:41:15,957 p=137438 u=cloudserver n=ansible | ok: [127.0.0.1] => {
+    "msg": "Detected user: 'cloudserver'"
+}
+2025-07-15 13:41:15,961 p=137438 u=cloudserver n=ansible | TASK [Add aliases (All)] *********************************************************************
+2025-07-15 13:41:16,230 p=137438 u=cloudserver n=ansible | ok: [127.0.0.1]
+2025-07-15 13:41:16,236 p=137438 u=cloudserver n=ansible | TASK [Clone / Update T-Pot repository (All)] *************************************************
+2025-07-15 13:41:16,549 p=137438 u=cloudserver n=ansible | ok: [127.0.0.1]
+2025-07-15 13:41:16,554 p=137438 u=cloudserver n=ansible | TASK [Add current user to Docker, T-Pot group (All)] *****************************************
+2025-07-15 13:41:16,782 p=137438 u=cloudserver n=ansible | ok: [127.0.0.1]
+2025-07-15 13:41:16,795 p=137438 u=cloudserver n=ansible | PLAY [T-Pot - Install service] ***************************************************************
+2025-07-15 13:41:16,799 p=137438 u=cloudserver n=ansible | TASK [Gathering Facts] ***********************************************************************
+2025-07-15 13:41:17,502 p=137438 u=cloudserver n=ansible | ok: [127.0.0.1]
+2025-07-15 13:41:17,536 p=137438 u=cloudserver n=ansible | TASK [Install systemd service (All)] *********************************************************
+2025-07-15 13:41:18,050 p=137438 u=cloudserver n=ansible | changed: [127.0.0.1]
+2025-07-15 13:41:18,063 p=137438 u=cloudserver n=ansible | RUNNING HANDLER [Reload systemd and enable service] ******************************************
+2025-07-15 13:41:18,949 p=137438 u=cloudserver n=ansible | changed: [127.0.0.1]
+2025-07-15 13:41:18,957 p=137438 u=cloudserver n=ansible | PLAY [T-Pot - Setup a randomized daily reboot] ***********************************************
+2025-07-15 13:41:18,961 p=137438 u=cloudserver n=ansible | TASK [Gathering Facts] ***********************************************************************
+2025-07-15 13:41:19,758 p=137438 u=cloudserver n=ansible | ok: [127.0.0.1]
+2025-07-15 13:41:19,767 p=137438 u=cloudserver n=ansible | TASK [Setup a randomized daily reboot (All)] *************************************************
+2025-07-15 13:41:20,080 p=137438 u=cloudserver n=ansible | changed: [127.0.0.1]
+2025-07-15 13:41:20,094 p=137438 u=cloudserver n=ansible | PLAY RECAP ***********************************************************************************
+2025-07-15 13:41:20,094 p=137438 u=cloudserver n=ansible | 127.0.0.1                  : ok=42   changed=11   unreachable=0    failed=0    skipped=1    rescued=0    ignored=1   
